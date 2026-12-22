@@ -1,2 +1,4 @@
 .llm-runtime/
 node_modules/
+.vercel
+.env*

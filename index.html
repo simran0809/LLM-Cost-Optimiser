@@ -132,7 +132,7 @@
                 <span id="char-count">0 / 1200</span>
                 <button class="button button-ai" id="parse-description" type="button"><span>✳</span> Draft with AI <span aria-hidden="true">→</span></button>
               </div>
-              <div class="privacy-note"><span aria-hidden="true">⌁</span> When you click Draft with AI, this description is sent to OpenAI through the local server. Without an API key, use the manual form below.</div>
+              <div class="privacy-note"><span aria-hidden="true">⌁</span> When you click Draft with AI, this description is sent to OpenAI through the server. Without an API key configured, use the manual form below.</div>
               <p class="intake-status" id="intake-status" role="status" aria-live="polite" hidden></p>
             </div>
 
@@ -212,7 +212,7 @@
           <div class="faq-list">
             <details class="faq-item">
               <summary>Is my data stored?</summary>
-              <p>Workload inputs are saved in this browser's local storage. Only when you click Draft with AI, and the local server is configured, is the description sent to OpenAI. No account or report database is used. A share link contains workload names, providers, model choices, request volumes, and estimate totals—do not put secrets or sensitive business details in it.</p>
+              <p>Workload inputs are saved in this browser's local storage. Only when you click Draft with AI and the server is configured is the description sent to OpenAI. No account or report database is used. A share link contains workload names, providers, model choices, request volumes, and estimate totals—do not put secrets or sensitive business details in it.</p>
             </details>
             <details class="faq-item">
               <summary>How accurate is this?</summary>
@@ -224,7 +224,7 @@
             </details>
             <details class="faq-item">
               <summary>Does the plain-English box send my data to an AI?</summary>
-              <p>Only when you click Draft with AI and the local server has an API key; then the description is sent to OpenAI for structured extraction. With AI off, no description leaves the browser and you can use the manual form. Cost calculation and recommendations never call an LLM.</p>
+              <p>Only when you click Draft with AI and the server has an API key is the description sent to OpenAI for structured extraction. With AI off, no description leaves the browser and you can use the manual form. Cost calculation and recommendations never call an LLM.</p>
             </details>
             <details class="faq-item">
               <summary>Why does the cheapest model not always win?</summary>

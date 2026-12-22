@@ -289,7 +289,7 @@ function reserveBudget(filePath, model) {
   const reservation = Math.max(0.01, worstCase * 3);
   const budget = readDailyBudget(filePath);
   if (budget.spent + budget.reserved + reservation > DAILY_SPEND_LIMIT_USD) {
-    throw new HttpError(429, "The local server's $5 daily AI budget is used up. Continue with the manual form.");
+    throw new HttpError(429, "The server's $5 daily AI budget is used up. Continue with the manual form.");
   }
   budget.reserved += reservation;
   writeDailyBudget(filePath, budget);
@@ -354,7 +354,7 @@ function sendJson(res, status, value) {
 async function parseDescription(req, options) {
   if (!options.apiKey) {
     req.resume();
-    throw new HttpError(503, "AI drafting is off: configure OPENAI_API_KEY on the local server, or continue with the manual form.");
+    throw new HttpError(503, "AI drafting is off: configure OPENAI_API_KEY for the server, or continue with the manual form.");
   }
   const request = await readJsonRequest(req);
   if (!request || typeof request.description !== "string") {

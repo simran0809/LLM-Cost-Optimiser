@@ -393,10 +393,10 @@ async function checkAIAvailability() {
     if (!response.ok) throw new Error("AI server status is unavailable.");
     const status = await response.json();
     if (!status.aiEnabled) {
-      setIntakeStatus("AI drafting is off until OPENAI_API_KEY is configured on the local server. Manual workload entry and deterministic estimates are ready.", "info");
+      setIntakeStatus("AI drafting is off until OPENAI_API_KEY is configured for the server. Manual workload entry and deterministic estimates are ready.", "info");
     }
   } catch {
-    setIntakeStatus("AI drafting service is unavailable. Start the local server to enable it; manual workload entry still works.", "info");
+    setIntakeStatus("AI drafting service is unavailable. Check the server configuration; manual workload entry still works.", "info");
   }
 }
 
@@ -420,7 +420,7 @@ async function draftWorkloadsWithAI() {
   button.disabled = true;
   const originalLabel = button.innerHTML;
   button.textContent = "Drafting…";
-  setIntakeStatus("Sending the description to the local AI endpoint. Your existing workload lines are unchanged until a valid draft is ready.");
+  setIntakeStatus("Sending the description to the server's AI endpoint. Your existing workload lines are unchanged until a valid draft is ready.");
   try {
     const response = await fetch("/api/workloads/parse", {
       method: "POST",
@@ -431,7 +431,7 @@ async function draftWorkloadsWithAI() {
     try {
       result = await response.json();
     } catch {
-      throw new Error("The local AI endpoint returned an invalid response. Your manual workload form is unchanged.");
+      throw new Error("The AI endpoint returned an invalid response. Your manual workload form is unchanged.");
     }
     if (!response.ok) throw new Error(result.message || "AI drafting failed. Use the manual form below.");
     if (!Array.isArray(result.workloads) || result.workloads.length === 0 || result.workloads.length > 5) {
@@ -449,7 +449,7 @@ async function draftWorkloadsWithAI() {
   } catch (error) {
     console.error("Could not draft workloads with AI.", error);
     const message = error instanceof TypeError
-      ? "Could not reach the local AI service. Start it with npm start, or use the manual form below."
+      ? "Could not reach the AI service. Check the server or use the manual form below."
       : error.message;
     setIntakeStatus(`${message} Your description and manual form are still available.`, "error");
   } finally {
