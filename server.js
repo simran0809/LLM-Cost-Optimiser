@@ -507,7 +507,7 @@ function serveStatic(req, res, pathname) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-function createServer(config = {}) {
+function createRequestHandler(config = {}) {
   const options = {
     apiKey: Object.prototype.hasOwnProperty.call(config, "apiKey")
       ? config.apiKey
@@ -518,7 +518,7 @@ function createServer(config = {}) {
     rateLimits: config.rateLimits || new Map()
   };
 
-  return http.createServer(async (req, res) => {
+  return async (req, res) => {
     const url = new URL(req.url, `http://${HOST}`);
     if (url.pathname === "/api/health" && req.method === "GET") {
       return sendJson(res, 200, {
@@ -553,7 +553,11 @@ function createServer(config = {}) {
       return sendJson(res, 405, { message: "Method not allowed." });
     }
     return serveStatic(req, res, url.pathname);
-  });
+  };
+}
+
+function createServer(config = {}) {
+  return http.createServer(createRequestHandler(config));
 }
 
 if (require.main === module) {
@@ -572,6 +576,7 @@ module.exports = {
   WORKLOAD_SCHEMA,
   buildUserPrompt,
   calculateCostUsd,
+  createRequestHandler,
   createServer,
   normalizeWorkloads,
   validateAgainstSchema,
