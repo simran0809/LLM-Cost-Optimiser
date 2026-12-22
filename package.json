@@ -1,0 +1,11 @@
+{
+  "name": "llm-cost-optimiser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight, privacy-first LLM cost optimizer frontend.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check app.js && node --check server.js && node --check model-catalog.js && node --check cost-engine.js && node --check india-locale.js && node --check india-currency.js"
+  }
+}
